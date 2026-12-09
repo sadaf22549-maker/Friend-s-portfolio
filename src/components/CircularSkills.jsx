@@ -1,6 +1,6 @@
 
 import React from "react";
-import "./Skills.css";
+import "./skills.css";
 
 import tailwind from "../assets/icons/tailwind.png";
 import Cplus from "../assets/icons/C++.svg";
