@@ -1,0 +1,19 @@
+.navbar-background {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f8f9fc 50%,
+    #eef1f7 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.10),
+    0 2px 8px rgba(15, 23, 42, 0.05);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+

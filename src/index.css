@@ -1,0 +1,123 @@
+@import "tailwindcss";
+body{
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+.developer-section {
+  isolation: isolate;
+}
+
+/* Green glittering light streaks */
+.glitter-overlay {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 35px,
+      rgba(40, 255, 100, 0.08) 36px,
+      transparent 38px,
+      transparent 75px
+    );
+
+  opacity: 0.45;
+  animation: glitterMove 8s linear infinite;
+}
+
+/* Moving green light */
+.glitter-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(50, 255, 110, 0.08) 40%,
+    rgba(50, 255, 110, 0.2) 50%,
+    transparent 70%
+  );
+
+  transform: translateX(-100%);
+  animation: greenShimmer 5s ease-in-out infinite;
+}
+
+/* Subtle glowing effect */
+.glitter-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 255, 90, 0.13),
+    transparent 65%
+  );
+
+  animation: glowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes glitterMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 150px 0;
+  }
+}
+
+@keyframes greenShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes glowPulse {
+  from {
+    opacity: 0.3;
+  }
+
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .developer-section {
+    min-height: auto;
+  }
+
+  .glitter-overlay {
+    opacity: 0.3;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .glitter-overlay,
+  .glitter-overlay::before,
+  .glitter-overlay::after {
+    animation: none;
+  }
+}
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #FDFBD4;
+}
+
+
+.text-reveal {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
